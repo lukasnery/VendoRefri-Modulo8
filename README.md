@@ -1,3 +1,9 @@
+# Demonstração e validação
+
+**[Abrir demonstração no GitHub Pages](https://lukasnery.github.io/VendoRefri-Modulo8/)** — versão estática com dados fictícios, sem API ou banco conectados. As operações desaparecem ao recarregar a página.
+
+A aplicação completa usa API, MySQL, Redis, worker e Nginx pelo Docker Compose. Em 28/11/2026, a [execução de CI](https://github.com/lukasnery/VendoRefri-Modulo8/actions/runs/46212077918) compilou as imagens, iniciou os serviços e passou no teste integrado de cache, invalidação e eventos. A publicação da demonstração não equivale a um deploy da API. A configuração real do Jira, a release final e outras validações continuam pendentes.
+
 # VendoRefri 4.0 — TADS-8
 Evolução do projeto VendoRefri Mobile (módulo 7), preservando API Express/TypeScript, Prisma/MySQL, aplicativo Expo, JWT/Bcrypt, roles, Multer, CRUD e pedidos de um produto. Novo: módulos por domínio, agregado Order/Quantity, Redis Cache-Aside/TTL/invalidação, Pub/Sub e worker, Nginx, site web, OpenAPI, observabilidade e documentação da rúbrica.
 
