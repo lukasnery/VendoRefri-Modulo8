@@ -8,13 +8,24 @@ on:
 jobs:
   build-test:
     runs-on: ubuntu-latest
+    env:
+      COMPOSE_PROJECT_NAME: vendorefri
     steps:
       - uses: actions/checkout@v4
       - run: cp .env.example .env
       - run: docker compose config -q
       - run: docker compose build api worker
       - run: docker compose up -d --wait
-      - run: docker compose exec -T api node --test /app/tests/integration/smoke.test.cjs
+      - name: Smoke de integração por meio do Nginx
+        run: |
+          curl --fail --silent --show-error http://localhost:3000/health
+          curl --fail --silent --show-error http://localhost:3000/docs/ > /dev/null
+          docker compose exec -T -e API_BASE_URL=http://nginx:80 api node --test /app/tests/integration/smoke.test.cjs
+          docker compose logs --no-color worker | grep -F '"event":"event.received"'
+      - name: Testes E2E do módulo 7
+        run: |
+          docker build -t vendorefri-e2e --target test ./vendo-refri-api
+          docker run --rm --network vendorefri_app_network -e API_BASE_URL=http://nginx:80 vendorefri-e2e
       - if: always()
         run: docker compose logs --no-color > compose.log
       - if: always()
