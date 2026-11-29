@@ -1,7 +1,7 @@
 # VendoRefri Mobile
 ## Evolução de sistema de controle de produtos, estoque e pedidos para dispositivos móveis
 
-**Aluno:** Lucas Nery Theodoro  
+**Aluno:** Lucas  
 **Curso:** Tecnologia em Análise e Desenvolvimento de Sistemas - TADS  
 **Projeto integrador:** Desenvolvimento para Dispositivos Móveis / Engenharia e Análise de Projeto de Software / Tech Forge  
 **Ano:** 2026
