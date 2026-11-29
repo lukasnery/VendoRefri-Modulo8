@@ -2,8 +2,8 @@
 ## Cynefin
 Classificação proposta: **Complicado**. O objetivo e os critérios estão definidos, mas a melhor solução depende de análise técnica especializada (cache, concorrência, contratos, observabilidade). Há conhecimento suficiente para decompor e planejar; não é um cenário caótico nem puramente simples. A abordagem escolhida é híbrida: escopo/prazo fixos pela rúbrica, execução incremental com Kanban, feedback e revisão por versão.
 
-## Jira
-Importar `jira-backlog.csv` no Jira (mapeamento Summary, Issue Type, Description, Priority e Labels). Criar quadro Kanban Backlog/A fazer/Em andamento/Em revisão/Concluído, atribuir tarefas ao responsável real, limitar WIP a 2, anexar commits/testes e movimentar conforme execução. A importação e a movimentação no Jira ainda estão pendentes. Registrar bugs reais descobertos e associar ao critério. Os IDs do CSV são referências do plano, não chaves Jira existentes.
+## Gestão com GitHub Projects
+Por praticidade e preferência pessoal, o projeto utiliza GitHub Projects, integrando quadro Kanban, repositório e evidências: https://github.com/users/lukasnery/projects/1. O quadro foi organizado após as execuções e reflete o estado atual. O backlog CSV preserva histórias e critérios de aceite; seus identificadores são referências do plano, não chaves Jira. Não houve uso do Jira.
 
 ## Versões propostas
 - v4.0.0-alpha: estrutura modular e documentação inicial.
