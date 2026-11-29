@@ -26,6 +26,11 @@ jobs:
         run: |
           docker build -t vendorefri-e2e --target test ./vendo-refri-api
           docker run --rm --network vendorefri_app_network -e API_BASE_URL=http://nginx:80 vendorefri-e2e
+      - name: Cadastro e login na interface real pelo Nginx
+        run: |
+          npm install --prefix "$RUNNER_TEMP/vr-browser" playwright@1.56.1 --no-audit --no-fund
+          "$RUNNER_TEMP/vr-browser/node_modules/.bin/playwright" install --with-deps chromium
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/vr-browser/node_modules/playwright" node scripts/test-web.cjs
       - if: always()
         run: docker compose logs --no-color > compose.log
       - if: always()
