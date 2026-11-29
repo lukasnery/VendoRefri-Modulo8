@@ -29,4 +29,4 @@ O aplicativo mobile não foi executado no emulador nesta validação. Não foi r
 
 Para executar localmente, siga o README e o runbook em 03-operacao. Para reproduzir o teste de integração, suba o Compose e execute o smoke conforme o workflow ci.yml. Para o cenário de indisponibilidade, interrompa o Redis em ambiente de teste, observe o catálogo, a prontidão e os logs, e restabeleça o serviço; registre o resultado real antes de apresentá-lo como evidência.
 
-O quadro Jira depende da criação de uma conta e ficou pendente por escolha do aluno. O CSV não representa issues existentes.
+A implantação do quadro Jira permanece pendente. O CSV não representa issues existentes.
