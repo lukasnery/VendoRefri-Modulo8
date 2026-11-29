@@ -2,7 +2,7 @@
 
 **[Abrir demonstração no GitHub Pages](https://lukasnery.github.io/VendoRefri-Modulo8/)** — versão estática com dados fictícios, sem API ou banco conectados. As operações desaparecem ao recarregar a página.
 
-A aplicação completa usa API, MySQL, Redis, worker e Nginx pelo Docker Compose. Em 28/11/2026, a [execução de CI](https://github.com/lukasnery/VendoRefri-Modulo8/actions/runs/46212077918) compilou as imagens, iniciou os serviços e passou no teste integrado de cache, invalidação e eventos. A publicação da demonstração não equivale a um deploy da API. A configuração real do Jira, a release final e outras validações continuam pendentes.
+A aplicação completa usa API, MySQL, Redis, worker e Nginx pelo Docker Compose. Em 28/11/2026, a [execução de CI](https://github.com/lukasnery/VendoRefri-Modulo8/actions/runs/46212077918) compilou as imagens, iniciou os serviços e passou no teste integrado de cache, invalidação e eventos. A publicação da demonstração não equivale a um deploy da API. A release v4.0.0 está publicada; a configuração do Jira e as validações indicadas na documentação permanecem pendentes.
 
 # VendoRefri 4.0 — TADS-8
 Evolução do projeto VendoRefri Mobile (módulo 7), preservando API Express/TypeScript, Prisma/MySQL, aplicativo Expo, JWT/Bcrypt, roles, Multer, CRUD e pedidos de um produto. Novo: módulos por domínio, agregado Order/Quantity, Redis Cache-Aside/TTL/invalidação, Pub/Sub e worker, Nginx, site web, OpenAPI, observabilidade e documentação da rúbrica.
@@ -33,4 +33,4 @@ Build roda testes unitários do agregado. E2E original em `vendo-refri-api/tests
 - [ADRs](docs/modulo8/adrs/) e [Backlog Jira CSV](docs/modulo8/jira-backlog.csv)
 - [Contrato OpenAPI](vendo-refri-api/openapi.json)
 
-Documentação do módulo 7 em `docs/` é histórica. Sem pagamento real, carrinho multi-item ou envio logístico; não foram requisitos da rúbrica. Worker simula notificação via log, não envia e-mail. A publicação externa e Jira exigem conta/host autorizados. Esta versão é candidata; execução integral não validada no ambiente de criação. Não usar dados pessoais reais no laboratório.
+Documentação do módulo 7 em `docs/` é histórica. Sem pagamento real, carrinho multi-item ou envio logístico; não foram requisitos da rúbrica. Worker simula notificação via log, não envia e-mail. A publicação externa e Jira exigem conta/host autorizados. Os testes realizados e seus limites estão documentados em docs/modulo8/06-validacao-local.md. Não usar dados pessoais reais no laboratório.
