@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 jobs:
   build-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       COMPOSE_PROJECT_NAME: vendorefri
     steps:
