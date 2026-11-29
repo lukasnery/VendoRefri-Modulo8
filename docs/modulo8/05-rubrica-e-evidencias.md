@@ -13,9 +13,9 @@ A avaliação é de responsabilidade da instituição. Os pesos abaixo reproduze
 | Pub/Sub | 0,5 | Teste integrado publicou eventos; registros reais mostram o worker recebendo criação e cancelamento. |
 | Docker e Nginx | 1 | Compose iniciou serviços no GitHub Actions; health, Swagger e testes HTTP passaram pelo Nginx. |
 | Boas práticas | 0,5 | Testes unitários, integração e E2E de autenticação, permissões, produtos, imagens, pedidos e estoque. |
-| Jira | 1 | Pendente: há backlog CSV e plano, mas não existe quadro ou histórico Jira criado. |
+| Gestão via Jira | 1 | [Quadro GitHub Projects](https://github.com/users/lukasnery/projects/1), escolhido por praticidade; Jira não utilizado. A equivalência depende da avaliação. |
 | Cynefin | 1 | Classificação e justificativa em 04-gestao. |
-| Ciclo de vida | 1 | Backlog, critérios e plano de versões documentados; o registro em Jira permanece pendente. |
+| Ciclo de vida | 1 | Backlog priorizado e critérios documentados; versão v4.0.0 publicada. O quadro foi organizado após as execuções. |
 
 ## Evidências reais
 
@@ -29,4 +29,4 @@ O aplicativo mobile não foi executado no emulador nesta validação. Não foi r
 
 Para executar localmente, siga o README e o runbook em 03-operacao. Para reproduzir o teste de integração, suba o Compose e execute o smoke conforme o workflow ci.yml. Para o cenário de indisponibilidade, interrompa o Redis em ambiente de teste, observe o catálogo, a prontidão e os logs, e restabeleça o serviço; registre o resultado real antes de apresentá-lo como evidência.
 
-A implantação do quadro Jira permanece pendente. O CSV não representa issues existentes.
+O GitHub Projects foi escolhido por praticidade e preferência pessoal. O CSV contém referências de planejamento; não há histórico de uso do Jira.
