@@ -3,7 +3,7 @@
 Classificação proposta: **Complicado**. O objetivo e os critérios estão definidos, mas a melhor solução depende de análise técnica especializada (cache, concorrência, contratos, observabilidade). Há conhecimento suficiente para decompor e planejar; não é um cenário caótico nem puramente simples. A abordagem escolhida é híbrida: escopo/prazo fixos pela rúbrica, execução incremental com Kanban, feedback e revisão por versão.
 
 ## Jira
-Importar `jira-backlog.csv` no Jira (mapeamento Summary, Issue Type, Description, Priority e Labels). Criar quadro Kanban Backlog/A fazer/Em andamento/Em revisão/Concluído, atribuir tarefas ao responsável real, limitar WIP a 2, anexar commits/testes e movimentar conforme execução. Não há histórico Jira fabricado; a importação e movimentação precisam acontecer na conta do aluno. Registrar bugs reais descobertos e associar ao critério. Os IDs do CSV são referências do plano, não chaves Jira existentes.
+Importar `jira-backlog.csv` no Jira (mapeamento Summary, Issue Type, Description, Priority e Labels). Criar quadro Kanban Backlog/A fazer/Em andamento/Em revisão/Concluído, atribuir tarefas ao responsável real, limitar WIP a 2, anexar commits/testes e movimentar conforme execução. A importação e a movimentação no Jira ainda estão pendentes. Registrar bugs reais descobertos e associar ao critério. Os IDs do CSV são referências do plano, não chaves Jira existentes.
 
 ## Versões propostas
 - v4.0.0-alpha: estrutura modular e documentação inicial.
