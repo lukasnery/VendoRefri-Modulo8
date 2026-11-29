@@ -4,7 +4,7 @@
 
 A aplicação completa utiliza API, MySQL, Redis, worker e Nginx em Docker Compose. Na [execução integrada de 28/11/2026](https://github.com/lukasnery/VendoRefri-Modulo8/actions/runs/46212950060), os serviços foram iniciados e passaram nos testes de API, pedidos, estoque, cache, eventos, worker e acesso pelo Nginx. A demonstração do Pages é uma simulação separada.
 
-O [quadro GitHub Projects](https://github.com/users/lukasnery/projects/1) reúne o andamento e o backlog. Foi organizado após as execuções e não representa histórico retroativo no Jira. A aceitação do Projects como alternativa ao Jira depende da avaliação.
+O gerenciamento utiliza o [GitHub Projects](https://github.com/users/lukasnery/projects/1), escolhido por praticidade e preferência pessoal, por reunir quadro, código e evidências na mesma plataforma. O quadro foi organizado após as execuções; seus registros refletem o estado atual do projeto.
 
 # VendoRefri 4.0 — TADS-8
 Evolução do projeto VendoRefri Mobile (módulo 7), preservando API Express/TypeScript, Prisma/MySQL, aplicativo Expo, JWT/Bcrypt, roles, Multer, CRUD e pedidos de um produto. Novo: módulos por domínio, agregado Order/Quantity, Redis Cache-Aside/TTL/invalidação, Pub/Sub e worker, Nginx, site web, OpenAPI, observabilidade e documentação da rúbrica.
