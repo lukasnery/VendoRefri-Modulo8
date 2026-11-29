@@ -22,7 +22,7 @@
     "mysql",
     "multer"
   ],
-  "author": "Lucas Nery Theodoro",
+  "author": "Lucas",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
