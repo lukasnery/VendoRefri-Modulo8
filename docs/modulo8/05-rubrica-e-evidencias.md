@@ -1,25 +1,32 @@
-# Matriz da rúbrica — 9 pontos possíveis
-| Critério | Peso | Artefato/código | Evidência a obter |
-|---|---:|---|---|
-| Documentação arquitetural | 0,5 | 01-arquitetura, ADRs | diagramas renderizados e revisão |
-| Estilos e DDD | 1 | 02-ddd, Order.ts | teste unitário e context map |
-| Integração/dados | 0,5 | openapi.json, ADR-002 | Swagger em /docs/ |
-| Qualidade | 0,5 | 03-operacao, shared/telemetry, redis.ts | métricas, fallback e logs |
-| Entrega contínua | 0,5 | ci.yml, 03-operacao | workflow verde, deploy |
-| Cache | 1 | ProductService, shared/redis | MISS/HIT/TTL/invalidation |
-| Pub/Sub | 0,5 | OrderService, worker.ts | mesmo eventId nos logs |
-| Docker/Nginx | 1 | docker-compose.yml, nginx/default.conf | compose ps, site |
-| Boas práticas | 0,5 | módulos, DTO, middleware, logs | testes e revisão |
-| Jira | 1 | CSV e plano | quadro real com histórico |
-| Cynefin | 1 | 04-gestao | justificativa |
-| Ciclo de vida | 1 | backlog e plano de versões | issues e tags reais |
+# Matriz da rúbrica e evidências
 
-## Roteiro de demonstração (não executado neste ambiente)
-1. `docker compose up -d --build --wait` e `docker compose ps`. Abrir http://localhost:3000 e /docs/.
-2. Entrar com admin configurado. Criar produto. Listar duas vezes, consultar `/metrics`; editar e listar novamente. `docker compose logs api` deve registrar `cache.miss`, `cache.hit`, `cache.invalidated`.
-3. `docker compose exec redis redis-cli --scan --pattern 'vr:catalog:*'` e `docker compose exec redis redis-cli TTL '<chave de dados>'` (não a chave generation). Aguardar TTL e consultar novamente.
-4. Criar conta de cliente fictícia, comprar e cancelar. `docker compose logs api worker` para comparar `eventId` publicado/recebido. Confirmar estoque e rejeição de excesso.
-5. `docker compose stop redis`, listar catálogo, verificar logs de bypass e readiness degradada; `docker compose start redis` e repetir. Não apresentar logs de exemplo como evidência.
-6. `docker compose exec -T api node --test /app/tests/integration/smoke.test.cjs` e executar E2E antigo se desejado. Publicar repositório, configurar deploy HTTPS e conferir URL. Importar Jira, atualizar atividades e anexar evidências reais.
+A avaliação é de responsabilidade da instituição. Os pesos abaixo reproduzem a distribuição identificada na rúbrica e não representam nota atribuída ao projeto.
 
-**Estado:** implementação candidata criada a partir do ZIP módulo 7. Build completo, Docker, MySQL/Redis, CI remoto, Jira e deploy ainda precisam ser executados. Nenhuma nota foi atribuída nem evidência de runtime inventada.
+| Critério | Peso | Evidência ou situação |
+|---|---:|---|
+| Documentação arquitetural | 0,5 | Arquitetura, diagramas C4 e ADRs em docs/modulo8. |
+| Estilos e DDD | 1 | Modelo de domínio, context map, agregado e testes em 02-ddd e no código. |
+| Integração e dados | 0,5 | Contrato openapi.json validado e documentação Swagger acessível pelo Nginx na integração. |
+| Qualidade | 0,5 | SLOs propostos, métricas, logs e procedimentos em 03-operacao. Objetivos não são medições de produção. |
+| Entrega contínua | 0,5 | Workflow de build e testes executado no GitHub Actions. O deploy do backend é manual, documentado, e não foi realizado em produção. |
+| Cache | 1 | Cache-aside, hit, miss, TTL e invalidação verificados em teste Redis isolado e fluxo integrado. |
+| Pub/Sub | 0,5 | Teste integrado publicou eventos; registros reais mostram o worker recebendo criação e cancelamento. |
+| Docker e Nginx | 1 | Compose iniciou serviços no GitHub Actions; health, Swagger e testes HTTP passaram pelo Nginx. |
+| Boas práticas | 0,5 | Testes unitários, integração e E2E de autenticação, permissões, produtos, imagens, pedidos e estoque. |
+| Jira | 1 | Pendente: há backlog CSV e plano, mas não existe quadro ou histórico Jira criado. |
+| Cynefin | 1 | Classificação e justificativa em 04-gestao. |
+| Ciclo de vida | 1 | Backlog, critérios e plano de versões documentados; o registro em Jira permanece pendente. |
+
+## Evidências reais
+
+- [Execução integrada CI/CD concluída com sucesso em 28/11/2026](https://github.com/lukasnery/VendoRefri-Modulo8/actions/runs/46212950060): Compose, Nginx, cache, eventos, worker e testes E2E da API. O artefato integration-logs reúne logs dos serviços dessa execução.
+- [Registros de testes locais](../evidencias/): seis testes unitários/HTTP e Redis isolado, incluindo TTL e expiração. Os registros mostram o que foi executado, sem substituir a execução completa dos serviços.
+- [Demonstração pública](https://lukasnery.github.io/VendoRefri-Modulo8/): interface estática com dados fictícios, sem conexão com API, banco ou Redis. A aplicação completa é executada pelo Compose.
+
+## Limites e reprodução
+
+O aplicativo mobile não foi executado no emulador nesta validação. Não foi realizado ensaio de falha do Redis com os serviços completos, medição de SLO em produção nem implantação pública do backend. O teste E2E cobre a API usada pelo módulo 7, não todas as interações da interface mobile.
+
+Para executar localmente, siga o README e o runbook em 03-operacao. Para reproduzir o teste de integração, suba o Compose e execute o smoke conforme o workflow ci.yml. Para o cenário de indisponibilidade, interrompa o Redis em ambiente de teste, observe o catálogo, a prontidão e os logs, e restabeleça o serviço; registre o resultado real antes de apresentá-lo como evidência.
+
+O quadro Jira depende da criação de uma conta e ficou pendente por escolha do aluno. O CSV não representa issues existentes.
