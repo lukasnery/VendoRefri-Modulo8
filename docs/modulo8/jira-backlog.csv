@@ -1,0 +1,15 @@
+﻿Issue Type,Summary,Description,Priority,Labels
+Story,VR-01 Preservar autenticação,"Como cliente, quero cadastrar e entrar para acessar minhas compras. Aceite: USER não cria produto; token inválido 401.",High,tads8
+Story,VR-02 Comprar bebida,"Como cliente, quero comprar produto disponível. Aceite: estoque reduz na transação; quantidade inválida rejeitada; cancelamento restitui.",High,tads8
+Story,VR-03 Gerenciar catálogo,"Como admin, quero cadastrar e alterar produtos. Aceite: upload até 5 MB, validação de preço e estoque.",High,tads8
+Task,VR-04 Documentar C4 e ADR,"Aceite: contexto, containers, decisões e quality scenarios coerentes com código.",High,tads8
+Task,VR-05 Modelar DDD,"Aceite: Context Map, contextos, entidade, VO, agregado e invariante.",High,tads8
+Task,VR-06 Contrato API e banco,Aceite: Swagger abre e endpoints principais correspondem às rotas; ADR MySQL.,High,tads8
+Story,VR-07 Cache distribuído,"Como cliente, quero consultas rápidas. Aceite: MISS/HIT, TTL positivo, update invalida e compra devolve estoque corretamente.",High,tads8
+Task,VR-08 Pub/Sub,Aceite: logs reais event.published e event.received com mesmo eventId.,High,tads8
+Task,VR-09 Docker e Nginx,"Aceite: compose up --wait, site abre via Nginx, MySQL/Redis sem portas públicas.",High,tads8
+Task,VR-10 Observabilidade e resiliência,"Aceite: logs JSON, métricas, readiness e teste fallback Redis.",High,tads8
+Task,VR-11 CI/CD e runbook,"Aceite: pipeline build/test, logs, deploy simples e rollback documentado.",High,tads8
+Task,VR-12 Jira e Cynefin,"Aceite: quadro real, responsáveis, status e justificativa Complicado.",High,tads8
+Task,VR-13 Entrega e versão,"Aceite: links GitHub e site testados, evidências e tag final.",High,tads8
+Bug,VR-14 Corrigir CORS do site local,Encontrado na revisão estática: origem local do Nginx não estava na configuração anterior. Aceite: login e cadastro funcionam pelo navegador na porta 3000; testar antes de fechar.,High,tads8

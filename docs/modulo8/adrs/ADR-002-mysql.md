@@ -1,0 +1,2 @@
+# ADR-002 — MySQL e Prisma
+Status: adotado. Contexto: modelo relacional User/Product/Order já existente. Decisão: manter MySQL 8.4 e Prisma 5.22, índices e FKs, transação de compra/cancelamento. Alternativas: PostgreSQL (também adequado, mas migração desnecessária) e NoSQL (não traz vantagem ao modelo atual). Consequências: consistência local, preservação de dados e contratos; preço Float herdado é limitação para cobrança financeira real; não há cobrança real. `prisma db push` é mantido para laboratório, não recomendado como migração de produção sem backup e revisão.
