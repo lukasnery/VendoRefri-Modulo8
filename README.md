@@ -35,4 +35,4 @@ Build roda testes unitários do agregado. E2E original em `vendo-refri-api/tests
 - [ADRs](docs/modulo8/adrs/) e [Backlog Jira CSV](docs/modulo8/jira-backlog.csv)
 - [Contrato OpenAPI](vendo-refri-api/openapi.json)
 
-Documentação do módulo 7 em `docs/` é histórica. Sem pagamento real, carrinho multi-item ou envio logístico; não foram requisitos da rúbrica. Worker simula notificação via log, não envia e-mail. A publicação externa e Jira exigem conta/host autorizados. Os testes realizados e seus limites estão documentados em docs/modulo8/06-validacao-local.md. Não usar dados pessoais reais no laboratório.
+Documentação do módulo 7 em `docs/` é histórica. Sem pagamento real, carrinho multi-item ou envio logístico; não foram requisitos da rúbrica. Worker simula notificação via log, não envia e-mail. Os testes realizados e seus limites estão documentados em docs/modulo8/06-validacao-local.md. Não usar dados pessoais reais no laboratório.
